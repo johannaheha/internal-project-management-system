@@ -141,11 +141,15 @@ console.log(task1.isDone);
 const projectManager2 = new Manager("Lena", "Smith", "M901");
 const developer = new Employee("Ben", "Carter", "E550");
 
-console.log(projectManager2.getFullName());
-console.log(developer.getFullName());
+// 2. Test Salary Setter (Validation)
+projectManager2.salary = 75000; // ✅ Valid (Current: 50000 -> New: 75000)
+projectManager2.salary = 70000; // ❌ Logs error, salary remains 75000.
 
-console.log(projectManager2.initials);
-console.log(developer.initials);
+// 3. Test Task Creation (Utility Class)
+const task2 = new ProjectTask("Implement login feature", developer);
+task2.markInProgress();
 
-console.log(projectManager2.id);
-console.log(developer.id);
+// 4. Test Getters/Inheritance
+console.log(`Manager Initials: ${projectManager2.initials}`); // L.S.
+console.log(`Task Status: ${task2.isDone}`); // false
+console.log(`Annual Pay: ${projectManager2.annualPay}`); // 75000
